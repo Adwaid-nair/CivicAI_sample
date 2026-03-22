@@ -5,9 +5,10 @@ CodeMap is a powerful architectural visualization and analysis tool designed to 
 ### Table of Contents
 1. [Core Capabilities](#core-capabilities)
 2. [Technology Stack](#technology-stack)
-3. [Key Features](#key-features)
-4. [Supported Languages](#supported-languages)
-5. [Architecture Details](#architecture-details)
+3. [How to Run](#how-to-run)
+4. [Key Features](#key-features)
+5. [Supported Languages](#supported-languages)
+6. [Architecture Details](#architecture-details)
 
 ---
 
@@ -39,6 +40,44 @@ The application is split into a robust Python backend for static code analysis a
 - **Lucide React:** Minimalist, consistent icon library.
 - **Axios:** Handles all external API requests to the backend and the GitHub REST API.
 - **HTML-to-Image:** Enables exporting graph canvases to `.png` files.
+
+---
+
+## How to Run
+
+CodeMap requires two separate terminal windows to run the Backend and the Frontend simultaneously.
+
+### 1. Start the Backend (FastAPI + AI)
+Open your first terminal window and run:
+```bash
+# Navigate to the Backend directory
+cd Backend
+
+# Activate the virtual environment (Windows)
+.\venv\Scripts\activate
+
+# Start the FastAPI server
+uvicorn main_v2:app --reload
+```
+*The backend will now be running on `http://127.0.0.1:8000`.*
+
+### 2. Start the Frontend (React)
+Open a second terminal window and run:
+```bash
+# Navigate to the Frontend directory
+cd Frontend/codemap-frontend
+
+# Start the React development server
+npm start
+```
+*Your browser will automatically open CodeMap at `http://localhost:3000`.*
+
+### Optional: Access on Mobile (Ngrok)
+If you want to use the AI Voice Assistant on your phone to test the microphone:
+```bash
+ngrok http 3000 --host-header=rewrite
+```
+*Open the resulting `https://...` forwarding link on your mobile device.*
 
 ---
 
